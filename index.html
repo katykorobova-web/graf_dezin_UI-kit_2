@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практикум: Создание UI-кита в Figma</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #5a6c7d;
+            --accent: #4a90e2;
+            --accent-hover: #357abd;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --border: #e1e8ed;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --spacing-xs: 8px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 32px;
+            --spacing-xl: 48px;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        #app {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-sm);
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px var(--shadow);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--bg-secondary);
+            padding: var(--spacing-sm);
+            border-radius: var(--radius);
+            margin-bottom: var(--spacing-md);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: var(--spacing-xs);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+            overflow-x: auto;
+            padding-bottom: var(--spacing-xs);
+        }
+
+        .nav-btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: all 0.2s;
+            min-height: 44px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--accent);
+        }
+
+        .nav-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .nav-btn:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Content Sections */
+        .section {
+            display: none;
+            background: var(--bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px var(--shadow);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+
+        .section h3 {
+            font-size: 1.2rem;
+            margin: var(--spacing-md) 0 var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .section p {
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-secondary);
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: var(--bg-primary);
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            margin: var(--spacing-md) 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .info-card strong {
+            color: var(--text-primary);
+        }
+
+        /* Analogy Box - светлый пастельный стиль */
+        .analogy-box {
+            background: linear-gradient(135deg, #e8eefb 0%, #ede7f6 100%);
+            color: var(--text-primary);
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            margin: var(--spacing-md) 0;
+            border: 1px solid #d4dff5;
+        }
+
+        .analogy-box h4 {
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.1rem;
+            color: #4a4e8a;
+        }
+
+        .analogy-box p {
+            color: var(--text-primary);
+        }
+
+        .analogy-box strong {
+            color: #4a4e8a;
+        }
+
+        /* Structure Tree */
+        .structure-tree {
+            background: var(--bg-primary);
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin: var(--spacing-md) 0;
+        }
+
+        .structure-tree div {
+            padding-left: var(--spacing-sm);
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            margin: var(--spacing-md) 0;
+        }
+
+        .checklist-item {
+            background: var(--bg-primary);
+            padding: var(--spacing-sm);
+            margin-bottom: var(--spacing-xs);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            transition: all 0.2s;
+        }
+
+        .checklist-item:hover {
+            background: var(--border);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .checklist-item label {
+            flex: 1;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .checklist-item .item-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .checklist-item .item-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .checklist-item.completed {
+            background: #d4edda;
+            border-left: 4px solid var(--success);
+        }
+
+        /* Timer */
+        .timer-container {
+            background: var(--bg-primary);
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            text-align: center;
+            margin: var(--spacing-md) 0;
+        }
+
+        .timer-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: var(--spacing-sm) 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 44px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-secondary);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Stage Cards */
+        .stage-card {
+            background: var(--bg-primary);
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            margin: var(--spacing-md) 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .stage-card h4 {
+            color: var(--accent);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stage-card ul {
+            margin-left: var(--spacing-md);
+            color: var(--text-secondary);
+        }
+
+        .stage-card li {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        /* Step-by-step instruction */
+        .step-by-step {
+            margin: var(--spacing-lg) 0;
+            padding-top: var(--spacing-md);
+            border-top: 2px dashed var(--border);
+        }
+
+        .step-by-step > h3 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+
+        .step-stage {
+            background: linear-gradient(135deg, #eef4fb 0%, #f3effa 100%);
+            border: 1px solid #d4dff5;
+            border-radius: var(--radius);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+
+        .step-stage-header {
+            display: flex;
+            align-items: baseline;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .step-stage-header h4 {
+            font-size: 1.15rem;
+            color: #4a4e8a;
+            margin: 0;
+        }
+
+        .step-stage-goal {
+            background: var(--bg-secondary);
+            padding: var(--spacing-sm);
+            border-radius: var(--radius);
+            margin: var(--spacing-sm) 0 var(--spacing-md);
+            font-size: 0.95rem;
+            border-left: 3px solid #4a4e8a;
+        }
+
+        .step-stage-goal strong {
+            color: #4a4e8a;
+        }
+
+        .step-block {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: var(--spacing-md);
+            margin: var(--spacing-sm) 0;
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        .step-block h5 {
+            color: var(--accent-hover);
+            font-size: 1.05rem;
+            margin-bottom: var(--spacing-sm);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .step-block ol {
+            margin-left: var(--spacing-md);
+            color: var(--text-secondary);
+        }
+
+        .step-block ol li {
+            margin-bottom: var(--spacing-xs);
+            padding-left: var(--spacing-xs);
+        }
+
+        .step-block ol li::marker {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .step-block ul {
+            margin-left: var(--spacing-md);
+            margin-top: var(--spacing-xs);
+            color: var(--text-secondary);
+        }
+
+        .step-block ul li {
+            margin-bottom: 4px;
+        }
+
+        .step-block code {
+            background: var(--bg-primary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent-hover);
+            border: 1px solid var(--border);
+        }
+
+        .step-bonus {
+            background: #fff8e1;
+            border-left: 3px solid var(--warning);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 6px;
+            margin-top: var(--spacing-xs);
+            font-size: 0.9rem;
+            color: #7a5a00;
+        }
+
+        .step-bonus strong {
+            color: #5a4300;
+        }
+
+        /* Reflection Questions */
+        .question-card {
+            background: var(--bg-primary);
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            margin: var(--spacing-md) 0;
+        }
+
+        .question-card textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: var(--spacing-sm);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            margin-top: var(--spacing-sm);
+        }
+
+        .question-card textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Grading Table */
+        .grading-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--spacing-md) 0;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .grading-table th,
+        .grading-table td {
+            padding: var(--spacing-sm);
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .grading-table th {
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+        }
+
+        .grading-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .grading-table tr:hover {
+            background: var(--border);
+        }
+
+        /* Self-Assessment */
+        .assessment-item {
+            background: var(--bg-primary);
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            margin: var(--spacing-sm) 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .assessment-item label {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .score-input {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .score-input input {
+            width: 60px;
+            padding: var(--spacing-xs);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .score-input input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Results */
+        .results-card {
+            background: linear-gradient(135deg, #e8eefb 0%, #ede7f6 100%);
+            color: var(--text-primary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius);
+            text-align: center;
+            margin: var(--spacing-md) 0;
+            border: 1px solid #d4dff5;
+        }
+
+        .results-card h2 {
+            color: #4a4e8a;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: var(--spacing-md) 0;
+            color: var(--accent);
+        }
+
+        .results-card p {
+            color: var(--text-primary);
+        }
+
+        /* Start Screen */
+        .start-screen {
+            text-align: center;
+            padding: var(--spacing-xl);
+        }
+
+        .start-screen h2 {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .start-screen p {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #app {
+                padding: var(--spacing-xs);
+            }
+
+            .header h1 {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding: var(--spacing-md);
+            }
+
+            .section h2 {
+                font-size: 1.3rem;
+            }
+
+            .timer-display {
+                font-size: 2rem;
+            }
+
+            .nav {
+                flex-wrap: nowrap;
+            }
+
+            .nav-btn {
+                font-size: 0.85rem;
+                padding: var(--spacing-xs) var(--spacing-sm);
+            }
+
+            .step-by-step > h3 {
+                font-size: 1.2rem;
+            }
+
+            .step-stage-header h4 {
+                font-size: 1.05rem;
+            }
+
+            .step-block h5 {
+                font-size: 0.98rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .assessment-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .timer-controls {
+                flex-direction: column;
+            }
+
+            .timer-controls .btn {
+                width: 100%;
+            }
+
+            .step-stage {
+                padding: var(--spacing-sm);
+            }
+
+            .step-block {
+                padding: var(--spacing-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // Constants
+        const SECTIONS = {
+            START: 'start',
+            BLOCK_A: 'blockA',
+            BLOCK_B: 'blockB',
+            BLOCK_C: 'blockC',
+            PRACTICE: 'practice',
+            REFLECTION: 'reflection',
+            RESULTS: 'results'
+        };
+
+        const CHECKLIST_ITEMS = [
+            { id: 1, name: 'Основной цвет', component: 'Color/Brand/Main', desc: 'Квадрат 48×48, подпись с HEX' },
+            { id: 2, name: 'Акцентный цвет', component: 'Color/Brand/Accent', desc: 'Квадрат 48×48, подпись с HEX' },
+            { id: 3, name: 'Нейтральный цвет', component: 'Color/Neutral/Light', desc: 'Квадрат 48×48, подпись с HEX' },
+            { id: 4, name: 'Заголовок', component: 'Text/H2/CardTitle', desc: 'Образец текста + описание стиля' },
+            { id: 5, name: 'Основной текст', component: 'Text/Body/Description', desc: 'Образец текста + описание стиля' },
+            { id: 6, name: 'Кнопка Primary', component: 'Button/Primary/Default', desc: 'Варианты: Default, Hover, Disabled' },
+            { id: 7, name: 'Кнопка Secondary', component: 'Button/Secondary/Default', desc: 'Варианты: Default, Hover' },
+            { id: 8, name: 'Поле ввода', component: 'Input/Text/Default', desc: 'Состояния: Default, Focus, Error' },
+            { id: 9, name: 'Карточка', component: 'Card/Location', desc: 'С иконкой, заголовком и описанием' },
+            { id: 10, name: 'Иконка', component: 'Icon/MapPin', desc: 'Варианты: Default, Active' }
+        ];
+
+        const PRACTICE_STAGES = [
+            { id: 1, name: 'Организация страницы', duration: 5, desc: 'Создать новую страницу UI Kit. Разместить заголовки разделов. Настроить сетку через Auto Layout.' },
+            { id: 2, name: 'Раздел Colors и Typography', duration: 10, desc: 'Собрать 3 цветовых стиля. Собрать 2 текстовых стиля. Добавить описания.' },
+            { id: 3, name: 'Раздел Buttons', duration: 10, desc: 'Создать Button/Primary с вариантами. Создать Button/Secondary. Настроить свойства. Добавить описания.' },
+            { id: 4, name: 'Раздел Inputs', duration: 7, desc: 'Создать поле ввода с состояниями. Показать placeholder. Добавить описание валидации.' },
+            { id: 5, name: 'Раздел Cards и Icons', duration: 10, desc: 'Собрать карточку Card/Location. Использовать Auto Layout. Собрать иконку Icon/MapPin. Добавить примеры.' },
+            { id: 6, name: 'Финальная проверка', duration: 3, desc: 'Проверить именование. Убедиться в наличии описаний. Проверить компоненты.' }
+        ];
+
+        // Пошаговая инструкция сборки UI-кита
+        const STEP_BY_STEP_STAGES = [
+            {
+                id: 1,
+                title: 'Этап 1. Подготовка рабочего пространства и «Фонд»',
+                goal: 'Организовать страницу и собрать базовые стили (элементы 1-5).',
+                steps: [
+                    {
+                        id: '1.1',
+                        title: 'Шаг 1.1. Создаем страницу и сетку (2 мин)',
+                        actions: [
+                            'Внизу экрана нажмите на <code>+</code> рядом с названием страницы и создайте новую страницу. Назовите её <strong>UI Kit</strong>.',
+                            'Нажмите <code>F</code> (Frame) и выберите из правой панели пресет <strong>Desktop (1440×900)</strong>. Это будет наш «холст» для кита.',
+                            'Напишите заголовки разделов текстом (<code>T</code>): <strong>01. Colors, 02. Typography, 03. Buttons, 04. Inputs, 05. Cards & Icons</strong>.'
+                        ]
+                    },
+                    {
+                        id: '1.2',
+                        title: 'Шаг 1.2. Раздел Colors (Элементы 1, 2, 3) (4 мин)',
+                        actions: [
+                            'Нарисуйте 3 квадрата (клавиша <code>R</code>), задайте им размер <strong>48×48 px</strong> (в правой панели в полях W и H).',
+                            'Залейте их вашими стилями: нажмите на <strong>Fill → иконка ◉ → выберите Brand/Main, Brand/Accent, Neutral/Light</strong>.',
+                            'Рядом с каждым квадратом напишите текстом (<code>T</code>) название стиля и HEX-код (например, <strong>Brand/Main #4F46E5</strong>).',
+                            'Выделите квадрат и текст → нажмите <code>Shift + A</code> (Auto Layout). Назовите фрейм <code>Color/Brand/Main</code>. Повторите для двух других.'
+                        ]
+                    },
+                    {
+                        id: '1.3',
+                        title: 'Шаг 1.3. Раздел Typography (Элементы 4, 5) (4 мин)',
+                        actions: [
+                            'Напишите заголовок «Парк Горького» (<strong>18pt, Bold</strong>) и описание «Центральный парк...» (<strong>14pt, Regular</strong>).',
+                            'Примените к ним ваши текстовые стили (<code>H2/CardTitle</code> и <code>Body/Description</code>).',
+                            'Рядом напишите подпись: <code>H2/CardTitle</code> — Используется для названий карточек.',
+                            'Объедините текст и подпись в Auto Layout (<code>Shift + A</code>).'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: 'Этап 2. Компоненты: Кнопки',
+                goal: 'Создать интерактивные компоненты с вариантами (Элементы 6, 7).',
+                steps: [
+                    {
+                        id: '2.1',
+                        title: 'Шаг 2.1. Базовая кнопка Primary (4 мин)',
+                        actions: [
+                            'Напишите текст «Отправить». Примените стиль <code>H2/CardTitle</code> (или создайте мелкий Bold 14pt).',
+                            'Нажмите <code>Shift + A</code>, чтобы превратить текст в Auto Layout.',
+                            'В правой панели настройте: <strong>Fill = Brand/Main, Padding = 12</strong> (по вертикали) <strong>и 24</strong> (по горизонтали), <strong>Corner radius = 8</strong>.',
+                            'Выделите фрейм кнопки → нажмите <code>Ctrl + Alt + K</code> (или правый клик → <strong>Create component</strong>).',
+                            'Переименуйте компонент в <code>Button/Primary</code>.'
+                        ]
+                    },
+                    {
+                        id: '2.2',
+                        title: 'Шаг 2.2. Добавляем Варианты (Hover, Disabled) (3 мин)',
+                        actions: [
+                            'Выделите созданный компонент. В правой панели нажмите <code>+</code> (<strong>Add variant</strong>).',
+                            'Появится вторая кнопка. Переименуйте первую в <code>State=Default</code>, вторую в <code>State=Hover</code>.',
+                            'Для <strong>Hover</strong>: измените цвет заливки на более темный оттенок Brand/Main (или добавьте прозрачность черного слоя поверх).',
+                            'Добавьте третий вариант <code>State=Disabled</code>. Измените цвет заливки на <strong>Neutral/Light</strong>, а цвет текста сделайте серым. Уменьшите непрозрачность (<strong>Opacity</strong>) до 50%.'
+                        ]
+                    },
+                    {
+                        id: '2.3',
+                        title: 'Шаг 2.3. Кнопка Secondary (3 мин)',
+                        actions: [
+                            'Скопируйте компонент <code>Button/Primary</code> (<code>Ctrl + D</code>).',
+                            'Переименуйте его в <code>Button/Secondary</code>.',
+                            'Измените цвета: у <strong>Default</strong> заливка прозрачная (<strong>Remove fill</strong>), а обводка (<strong>Stroke</strong>) = Brand/Main, текст = Brand/Main.',
+                            'Оставьте только 2 варианта: <strong>Default</strong> и <strong>Hover</strong> (при наведении фон становится светло-синим).'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: 'Этап 3. Компоненты: Поле ввода',
+                goal: 'Создать инпут с состояниями валидации (Элемент 8).',
+                steps: [
+                    {
+                        id: '3.1',
+                        title: 'Шаг 3.1. Базовый инпут (4 мин)',
+                        actions: [
+                            'Нарисуйте прямоугольник (<strong>W: 300, H: 48</strong>). <strong>Corner radius = 8</strong>. Заливка = белая, Обводка (<strong>Stroke</strong>) = светло-серая (1px).',
+                            'Внутри напишите текст-подсказку «Введите название места...» (стиль <code>Body/Description</code>, цвет серый).',
+                            'Выделите прямоугольник и текст → <code>Shift + A</code>. Выровняйте текст по вертикали (<strong>Align center</strong>), задайте <strong>Padding слева = 16</strong>.',
+                            'Превратите в компонент (<code>Ctrl + Alt + K</code>). Назовите <code>Input/Text</code>.'
+                        ]
+                    },
+                    {
+                        id: '3.2',
+                        title: 'Шаг 3.2. Состояния Focus и Error (6 мин)',
+                        actions: [
+                            'Добавьте 2 варианта (<strong>Variants</strong>). Назовите их: <code>State=Default</code>, <code>State=Focus</code>, <code>State=Error</code>.',
+                            '<strong>Focus</strong>: Измените цвет обводки (<strong>Stroke</strong>) на Brand/Main. Увеличьте толщину обводки до 2px.',
+                            '<strong>Error</strong>: Измените цвет обводки на красный (например, <code>#EF4444</code>). Измените цвет текста-подсказки на красный.',
+                            'Бонус для быстрых: добавьте иконку «крестик» или «галочка» внутрь варианта Error/Focus, используя <strong>Absolute position</strong> (<code>Ctrl + Shift + A</code>).',
+                        ],
+                        bonus: true
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: 'Этап 4. Карточки и Иконки',
+                goal: 'Собрать сложные компоненты из ранее созданных элементов (Элементы 9, 10).',
+                steps: [
+                    {
+                        id: '4.1',
+                        title: 'Шаг 4.1. Иконка MapPin (4 мин)',
+                        actions: [
+                            'Найдите на холсте иконку пина, созданную на прошлом уроке.',
+                            'Убедитесь, что она находится во фрейме <strong>24×24</strong> (или 32×32).',
+                            'Превратите в компонент. Назовите <code>Icon/MapPin</code>.',
+                            'Создайте вариант <code>State=Active</code>: залейте иконку цветом Brand/Main (в варианте Default она может быть контурной или серой).'
+                        ]
+                    },
+                    {
+                        id: '4.2',
+                        title: 'Шаг 4.2. Карточка Location (6 мин)',
+                        actions: [
+                            'Перетащите на холст экземпляр иконки <code>Icon/MapPin</code>.',
+                            'Рядом напишите текст «Парк Горького» (<code>H2/CardTitle</code>) и под ним «Уютное место...» (<code>Body/Description</code>).',
+                            'Выделите иконку и оба текста → <code>Shift + A</code> (направьте вертикально, <strong>Gap = 8</strong>).',
+                            'Выделите получившуюся группу → снова <code>Shift + A</code> (это будет внешний контейнер карточки).',
+                            'Настройте внешний контейнер: <strong>Fill = белый, Padding = 16, Corner radius = 16</strong>, добавьте легкую тень (<strong>Effects → Drop shadow</strong>).',
+                            'Превратите в компонент. Назовите <code>Card/Location</code>.'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: 'Этап 5. Документирование и Финальная проверка',
+                goal: 'Превратить набор компонентов в настоящий документированный UI-кит.',
+                steps: [
+                    {
+                        id: '5.1',
+                        title: 'Шаг 5.1. Добавляем описания (3 мин)',
+                        actions: [
+                            'Выберите инструмент Текст (<code>T</code>) и напишите краткие правила использования рядом с каждым разделом.',
+                            'Выделите тексты описаний и задайте им мелкий серый шрифт (например, <strong>12pt</strong>), чтобы они не спорили с самими компонентами.'
+                        ],
+                        subList: [
+                            'Пример для кнопок: «Primary — для главного действия на экране. Secondary — для второстепенного».',
+                            'Пример для инпута: «Error показывается, если пользователь ввел некорректные данные».'
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const GRADING_CRITERIA = [
+            { id: 1, name: 'UI-кит содержит ≥10 элементов', maxScore: 3 },
+            { id: 2, name: 'Все элементы названы по стандарту', maxScore: 2 },
+            { id: 3, name: 'У каждого элемента есть описание', maxScore: 2 },
+            { id: 4, name: 'Использованы варианты (Variants)', maxScore: 2 },
+            { id: 5, name: 'Применены стили (цвета, текст)', maxScore: 1 }
+        ];
+
+        // State
+        const state = {
+            currentSection: SECTIONS.START,
+            checklist: {},
+            timer: {
+                currentStage: 0,
+                timeLeft: 0,
+                isRunning: false,
+                intervalId: null
+            },
+            reflection: {
+                question1: '',
+                question2: '',
+                question3: ''
+            },
+            assessment: {},
+            progress: 0
+        };
+
+        // Load from localStorage
+        function loadState() {
+            const saved = localStorage.getItem('uiKitDashboard');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                Object.assign(state, parsed);
+            }
+        }
+
+        // Save to localStorage
+        function saveState() {
+            localStorage.setItem('uiKitDashboard', JSON.stringify(state));
+        }
+
+        // Render functions
+        function render() {
+            const app = document.getElementById('app');
+            app.innerHTML = '';
+            
+            // Header
+            app.appendChild(renderHeader());
+            
+            // Progress bar (hide on start)
+            if (state.currentSection !== SECTIONS.START) {
+                app.appendChild(renderProgress());
+                app.appendChild(renderNav());
+            }
+            
+            // Main content
+            const main = document.createElement('main');
+            main.setAttribute('role', 'main');
+            
+            switch (state.currentSection) {
+                case SECTIONS.START:
+                    main.appendChild(renderStartScreen());
+                    break;
+                case SECTIONS.BLOCK_A:
+                    main.appendChild(renderBlockA());
+                    break;
+                case SECTIONS.BLOCK_B:
+                    main.appendChild(renderBlockB());
+                    break;
+                case SECTIONS.BLOCK_C:
+                    main.appendChild(renderBlockC());
+                    break;
+                case SECTIONS.PRACTICE:
+                    main.appendChild(renderPractice());
+                    break;
+                case SECTIONS.REFLECTION:
+                    main.appendChild(renderReflection());
+                    break;
+                case SECTIONS.RESULTS:
+                    main.appendChild(renderResults());
+                    break;
+            }
+            
+            app.appendChild(main);
+            updateProgress();
+        }
+
+        function renderHeader() {
+            const header = document.createElement('header');
+            header.className = 'header';
+            header.innerHTML = `
+                <h1>Практикум: Создание UI-кита в Figma</h1>
+                <p>Курс «Графический дизайн» | 7-9 класс</p>
+            `;
+            return header;
+        }
+
+        function renderProgress() {
+            const container = document.createElement('div');
+            container.className = 'progress-container';
+            
+            const completedItems = Object.values(state.checklist).filter(v => v).length;
+            const progressPercent = (completedItems / CHECKLIST_ITEMS.length) * 100;
+            
+            container.innerHTML = `
+                <div class="progress-text">
+                    <span>Прогресс выполнения</span>
+                    <span>${completedItems} из ${CHECKLIST_ITEMS.length} элементов</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${progressPercent}%"></div>
+                </div>
+            `;
+            return container;
+        }
+
+        function renderNav() {
+            const nav = document.createElement('nav');
+            nav.className = 'nav';
+            nav.setAttribute('role', 'navigation');
+            nav.setAttribute('aria-label', 'Навигация по разделам');
+            
+            const sections = [
+                { id: SECTIONS.BLOCK_A, label: 'Блок А: UI-кит' },
+                { id: SECTIONS.BLOCK_B, label: 'Блок Б: Документирование' },
+                { id: SECTIONS.BLOCK_C, label: 'Блок В: Структура' },
+                { id: SECTIONS.PRACTICE, label: 'Практика' },
+                { id: SECTIONS.REFLECTION, label: 'Рефлексия' },
+                { id: SECTIONS.RESULTS, label: 'Итоги' }
+            ];
+            
+            sections.forEach(section => {
+                const btn = document.createElement('button');
+                btn.className = `nav-btn ${state.currentSection === section.id ? 'active' : ''}`;
+                btn.textContent = section.label;
+                btn.setAttribute('aria-current', state.currentSection === section.id ? 'page' : 'false');
+                btn.onclick = () => navigateTo(section.id);
+                nav.appendChild(btn);
+            });
+            
+            return nav;
+        }
+
+        function renderStartScreen() {
+            const section = document.createElement('section');
+            section.className = 'section active start-screen';
+            section.innerHTML = `
+                <h2>Добро пожаловать!</h2>
+                <p>Сегодня вы научитесь создавать документированный UI-кит в Figma — библиотеку компонентов с описаниями и вариантами использования.</p>
+                <p><strong>Что вас ждет:</strong></p>
+                <p>• Теоретические блоки о UI-китах и документировании</p>
+                <p>• Практическая работа: создание 10 элементов UI-кита</p>
+                <p>• Таймеры для каждого этапа работы</p>
+                <p>• Самопроверка и оценивание</p>
+                <p><strong>Общее время:</strong> 70 минут</p>
+                <button class="btn btn-primary" onclick="navigateTo('${SECTIONS.BLOCK_A}')">Начать занятие</button>
+            `;
+            return section;
+        }
+
+        function renderBlockA() {
+            const section = document.createElement('section');
+            section.className = 'section active';
+            section.innerHTML = `
+                <h2>Блок А: Что такое UI-кит?</h2>
+                <p><strong>Время:</strong> 5 минут</p>
+                
+                <div class="info-card">
+                    <p><strong>UI-кит</strong> — это не просто папка с компонентами, а документированная библиотека, в которой каждый элемент подписан, описан и показан в контексте использования.</p>
+                </div>
+                
+                <div class="analogy-box">
+                    <h4>💡 Аналогия</h4>
+                    <p><strong>Набор деталей LEGO</strong> — это просто компоненты.</p>
+                    <p><strong>Набор деталей LEGO с инструкцией по сборке</strong> — это UI-кит.</p>
+                </div>
+                
+                <h3>Ключевые отличия:</h3>
+                <div class="info-card">
+                    <p><strong>Набор компонентов:</strong></p>
+                    <ul style="margin-left: 20px; color: var(--text-secondary);">
+                        <li>Просто коллекция элементов</li>
+                        <li>Нет единого стиля именования</li>
+                        <li>Непонятно, когда что использовать</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <p><strong>UI-кит:</strong></p>
+                    <ul style="margin-left: 20px; color: var(--text-secondary);">
+                        <li>Документированная библиотека</li>
+                        <li>Стандарт именования (Тип/Вариант/Состояние)</li>
+                        <li>Описания и примеры использования</li>
+                        <li>Все варианты состояний (Default, Hover, Disabled)</li>
+                    </ul>
+                </div>
+                
+                <button class="btn btn-primary" onclick="navigateTo('${SECTIONS.BLOCK_B}')">Далее: Документирование →</button>
+            `;
+            return section;
+        }
+
+        function renderBlockB() {
+            const section = document.createElement('section');
+            section.className = 'section active';
+            section.innerHTML = `
+                <h2>Блок Б: Что значит «документировать» элемент?</h2>
+                <p><strong>Время:</strong> 5 минут</p>
+                
+                <p>Каждый элемент UI-кита должен содержать:</p>
+                
+                <div class="info-card">
+                    <p><strong>1. Название по стандарту</strong></p>
+                    <p>Формат: Тип/Вариант/Состояние</p>
+                    <p style="color: var(--accent); font-family: monospace;">Пример: Button/Primary/Default</p>
+                </div>
+                
+                <div class="info-card">
+                    <p><strong>2. Визуальный образец</strong></p>
+                    <p>Сам компонент, который можно увидеть и использовать</p>
+                </div>
+                
+                <div class="info-card">
+                    <p><strong>3. Варианты (если есть)</strong></p>
+                    <ul style="margin-left: 20px; color: var(--text-secondary);">
+                        <li>Hover — при наведении</li>
+                        <li>Disabled — неактивное состояние</li>
+                        <li>Active — активное состояние</li>
+                        <li>Focus — в фокусе</li>
+                        <li>Error — с ошибкой</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <p><strong>4. Краткое описание</strong></p>
+                    <p>Текстовый слой рядом: для чего используется, когда применять</p>
+                </div>
+                
+                <div class="info-card">
+                    <p><strong>5. Пример в контексте</strong></p>
+                    <p>Мини-фрагмент интерфейса, где элемент используется</p>
+                </div>
+                
+                <div class="analogy-box">
+                    <h4>📝 Запомните</h4>
+                    <p>Без описания компонент — просто картинка. С описанием — полноценный элемент UI-кита!</p>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="navigateTo('${SECTIONS.BLOCK_A}')">← Назад</button>
+                <button class="btn btn-primary" onclick="navigateTo('${SECTIONS.BLOCK_C}')">Далее: Структура →</button>
+            `;
+            return section;
+        }
+
+        function renderBlockC() {
+            const section = document.createElement('section');
+            section.className = 'section active';
+            section.innerHTML = `
+                <h2>Блок В: Структура страницы UI-кита</h2>
+                <p><strong>Время:</strong> 2 минуты</p>
+                
+                <p>Схема страницы:</p>
+                
+                <div class="structure-tree">
+                    <div>📄 <strong>Страница "UI Kit"</strong></div>
+                    <div>├── 🎨 01. Colors (цвета)</div>
+                    <div>├── 🔤 02. Typography (типографика)</div>
+                    <div>├── 🔘 03. Buttons (кнопки)</div>
+                    <div>├── 📝 04. Inputs (поля ввода)</div>
+                    <div>├── 🃏 05. Cards (карточки)</div>
+                    <div>├── 🏷️ 06. Badges (бейджи)</div>
+                    <div>├── 📌 07. Icons (иконки)</div>
+                    <div>└── 📋 08. Navigation (навигация)</div>
+                </div>
+                
+                <div class="info-card">
+                    <p><strong>Важно:</strong> Каждый раздел должен быть четко отделен и пронумерован для удобной навигации.</p>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="navigateTo('${SECTIONS.BLOCK_B}')">← Назад</button>
+                <button class="btn btn-primary" onclick="navigateTo('${SECTIONS.PRACTICE}')">Перейти к практике →</button>
+            `;
+            return section;
+        }
+
+        // Построение HTML пошаговой инструкции
+        function buildStepByStepHtml() {
+            let html = `
+                <div class="step-by-step">
+                    <h3>📖 Пошаговая инструкция: Сборка UI-кита</h3>
+            `;
+
+            STEP_BY_STEP_STAGES.forEach(stage => {
+                html += `
+                    <div class="step-stage">
+                        <div class="step-stage-header">
+                            <h4>${stage.title}</h4>
+                        </div>
+                        <div class="step-stage-goal">
+                            <strong>🎯 Цель:</strong> ${stage.goal}
+                        </div>
+                `;
+
+                stage.steps.forEach(step => {
+                    html += `
+                        <div class="step-block">
+                            <h5>${step.title}</h5>
+                            <ol>
+                    `;
+                    step.actions.forEach(action => {
+                        html += `<li>${action}</li>`;
+                    });
+                    html += `</ol>`;
+
+                    // Вложенный маркированный список (если есть)
+                    if (step.subList && step.subList.length > 0) {
+                        html += `<ul>`;
+                        step.subList.forEach(item => {
+                            html += `<li>${item}</li>`;
+                        });
+                        html += `</ul>`;
+                    }
+
+                    // Бонус для быстрых
+                    if (step.bonus) {
+                        const lastAction = step.actions[step.actions.length - 1];
+                        if (lastAction && lastAction.toLowerCase().includes('бонус')) {
+                            // бонус уже в списке — отдельный блок не нужен
+                        }
+                    }
+
+                    html += `</div>`;
+                });
+
+                html += `</div>`;
+            });
+
+            html += `</div>`;
+            return html;
+        }
+
+        function renderPractice() {
+            const section = document.createElement('section');
+            section.className = 'section active';
+            
+            const completedCount = Object.values(state.checklist).filter(v => v).length;
+            
+            let html = `
+                <h2>Практическая часть: Создание UI-кита</h2>
+                <p><strong>Время:</strong> 45 минут</p>
+                <p><strong>Задание:</strong> Собрать документированный UI-кит из 10 обязательных элементов на отдельной странице файла Figma.</p>
+                
+                <h3>📋 Чек-лист «10 элементов UI-кита»</h3>
+                <p>Отмечайте выполненные элементы:</p>
+                
+                <ul class="checklist">
+            `;
+            
+            CHECKLIST_ITEMS.forEach(item => {
+                const isChecked = state.checklist[item.id] || false;
+                html += `
+                    <li class="checklist-item ${isChecked ? 'completed' : ''}">
+                        <input type="checkbox" id="item-${item.id}" ${isChecked ? 'checked' : ''} 
+                               onchange="toggleChecklistItem(${item.id})" aria-label="${item.name}">
+                        <label for="item-${item.id}">
+                            <span class="item-name">${item.id}. ${item.name}</span>
+                            <span class="item-desc">
+                                <code>${item.component}</code> — ${item.desc}
+                            </span>
+                        </label>
+                    </li>
+                `;
+            });
+            
+            html += `</ul>`;
+            
+            if (completedCount >= 10) {
+                html += `
+                    <div class="info-card" style="background: #d4edda; border-left-color: var(--success);">
+                        <p><strong>✓ Отлично!</strong> Вы выполнили все 10 элементов UI-кита!</p>
+                    </div>
+                `;
+            }
+
+            // Пошаговая инструкция
+            html += buildStepByStepHtml();
+            
+            html += `
+                <h3>⏱️ Тайминг практической части</h3>
+                <p>Используйте таймер для контроля времени на каждом этапе:</p>
+                
+                <div class="timer-container">
+                    <h4 id="timer-stage-name">${PRACTICE_STAGES[state.timer.currentStage]?.name || 'Выберите этап'}</h4>
+                    <div class="timer-display" id="timer-display">${formatTime(state.timer.timeLeft)}</div>
+                    <p id="timer-stage-desc" style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: var(--spacing-sm);">
+                        ${PRACTICE_STAGES[state.timer.currentStage]?.desc || ''}
+                    </p>
+                    <div class="timer-controls">
+                        <button class="btn btn-secondary" onclick="selectStage()">Выбрать этап</button>
+                        <button class="btn btn-primary" id="timer-toggle-btn" onclick="toggleTimer()">
+                            ${state.timer.isRunning ? 'Пауза' : 'Старт'}
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetTimer()">Сброс</button>
+                    </div>
+                </div>
+                
+                <h3>📝 Этапы работы</h3>
+            `;
+            
+            PRACTICE_STAGES.forEach(stage => {
+                html += `
+                    <div class="stage-card">
+                        <h4>Этап ${stage.id}. ${stage.name} (${stage.duration} мин)</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-xs);">${stage.desc}</p>
+                    </div>
+                `;
+            });
+            
+            html += `
+                <button class="btn btn-secondary" onclick="navigateTo('${SECTIONS.BLOCK_C}')">← Назад к теории</button>
+                <button class="btn btn-primary" onclick="navigateTo('${SECTIONS.REFLECTION}')">Перейти к рефлексии →</button>
+            `;
+            
+            section.innerHTML = html;
+            return section;
+        }
+
+        function renderReflection() {
+            const section = document.createElement('section');
+            section.className = 'section active';
+            section.innerHTML = `
+                <h2>Рефлексия и подведение итогов</h2>
+                <p><strong>Время:</strong> 10 минут</p>
+                
+                <h3>🎤 Мини-выставка</h3>
+                <p>2–3 ученика демонстрируют свои UI-киты. Обсуждение:</p>
+                
+                <div class="question-card">
+                    <p><strong>Вопрос 1:</strong> Какой элемент получился самым аккуратным?</p>
+                    <textarea id="reflection-q1" placeholder="Ваш ответ..." 
+                              oninput="saveReflection('question1', this.value)">${state.reflection.question1}</textarea>
+                </div>
+                
+                <div class="question-card">
+                    <p><strong>Вопрос 2:</strong> Где было сложнее всего?</p>
+                    <textarea id="reflection-q2" placeholder="Ваш ответ..." 
+                              oninput="saveReflection('question2', this.value)">${state.reflection.question2}</textarea>
+                </div>
+                
+                <div class="question-card">
+                    <p><strong>Вопрос 3:</strong> Какой элемент пригодится в следующем проекте?</p>
+                    <textarea id="reflection-q3" placeholder="Ваш ответ..." 
+                              oninput="saveReflection('question3', this.value)">${state.reflection.question3}</textarea>
+                </div>
+                
+                <h3>✓ Самопроверка по чек-листу</h3>
+                
+                <div class="info-card">
+                    <p><strong>Критерий успеха:</strong> не менее 10 элементов + описание к каждому.</p>
+                </div>
+                
+                <h3>❓ Вопрос на закрепление</h3>
+                <div class="info-card">
+                    <p><strong>Вопрос:</strong> «Назовите 3 правила именования компонентов в UI-ките»</p>
+                </div>
+                
+                <h3>📚 Домашнее задание (2 мин)</h3>
+                
+                <div class="stage-card">
+                    <h4>Базовый уровень</h4>
+                    <p>Добавить в UI-кит ещё 2 элемента на выбор (чекбокс, переключатель, аватар).</p>
+                </div>
+                
+                <div class="stage-card">
+                    <h4>Продвинутый уровень</h4>
+                    <p>Создать страницу «Экран приложения» и собрать на ней интерфейс, используя только компоненты из своего UI-кита.</p>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="navigateTo('${SECTIONS.PRACTICE}')">← Назад к практике</button>
+                <button class="btn btn-primary" onclick="navigateTo('${SECTIONS.RESULTS}')">Перейти к оцениванию →</button>
+            `;
+            return section;
+        }
+
+        function renderResults() {
+            const section = document.createElement('section');
+            section.className = 'section active';
+            
+            const totalScore = Object.values(state.assessment).reduce((sum, score) => sum + (parseInt(score) || 0), 0);
+            
+            let html = `
+                <h2>Критерии оценивания</h2>
+                
+                <h3>📊 Самооценка</h3>
+                <p>Оцените свою работу по каждому критерию:</p>
+            `;
+            
+            GRADING_CRITERIA.forEach(criterion => {
+                const currentScore = state.assessment[criterion.id] || '';
+                html += `
+                    <div class="assessment-item">
+                        <label for="criterion-${criterion.id}">
+                            <strong>${criterion.name}</strong>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">(макс. ${criterion.maxScore} балла)</span>
+                        </label>
+                        <div class="score-input">
+                            <input type="number" id="criterion-${criterion.id}" 
+                                   min="0" max="${criterion.maxScore}" 
+                                   value="${currentScore}"
+                                   onchange="updateAssessment(${criterion.id}, this.value)"
+                                   aria-label="Баллы за ${criterion.name}">
+                            <span>/ ${criterion.maxScore}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                <div class="results-card">
+                    <h2>Итоговый результат</h2>
+                    <div class="score-display">${totalScore} / 10</div>
+                    <p>${getScoreMessage(totalScore)}</p>
+                </div>
+                
+                <h3>📋 Таблица критериев</h3>
+                <table class="grading-table">
+                    <thead>
+                        <tr>
+                            <th>Критерий</th>
+                            <th>Баллы</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            GRADING_CRITERIA.forEach(criterion => {
+                html += `
+                    <tr>
+                        <td>${criterion.name}</td>
+                        <td>${criterion.maxScore}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        <tr style="background: var(--accent); color: white; font-weight: 700;">
+                            <td>Итого</td>
+                            <td>10</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="info-card">
+                    <p><strong>Поздравляем!</strong> Вы завершили практическую работу по созданию UI-кита в Figma.</p>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="navigateTo('${SECTIONS.REFLECTION}')">← Назад к рефлексии</button>
+                <button class="btn btn-success" onclick="resetProgress()">Начать заново</button>
+            `;
+            
+            section.innerHTML = html;
+            return section;
+        }
+
+        // Helper functions
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function getScoreMessage(score) {
+            if (score >= 9) return '🏆 Превосходно! Отличная работа!';
+            if (score >= 7) return '👍 Хорошо! Вы молодец!';
+            if (score >= 5) return '✓ Неплохо, но можно лучше!';
+            return '💪 Продолжайте практиковаться!';
+        }
+
+        function updateProgress() {
+            state.progress = (Object.values(state.checklist).filter(v => v).length / CHECKLIST_ITEMS.length) * 100;
+        }
+
+        // Navigation
+        function navigateTo(sectionId) {
+            state.currentSection = sectionId;
+            saveState();
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        // Checklist handlers
+        function toggleChecklistItem(itemId) {
+            state.checklist[itemId] = !state.checklist[itemId];
+            saveState();
+            render();
+        }
+
+        // Timer handlers
+        function selectStage() {
+            const stageNames = PRACTICE_STAGES.map((s, i) => `${i + 1}. ${s.name}`).join('\n');
+            const choice = prompt(`Выберите этап (1-${PRACTICE_STAGES.length}):\n${stageNames}`);
+            
+            if (choice) {
+                const stageIndex = parseInt(choice) - 1;
+                if (stageIndex >= 0 && stageIndex < PRACTICE_STAGES.length) {
+                    state.timer.currentStage = stageIndex;
+                    state.timer.timeLeft = PRACTICE_STAGES[stageIndex].duration * 60;
+                    state.timer.isRunning = false;
+                    if (state.timer.intervalId) {
+                        clearInterval(state.timer.intervalId);
+                        state.timer.intervalId = null;
+                    }
+                    saveState();
+                    render();
+                }
+            }
+        }
+
+        function toggleTimer() {
+            if (state.timer.timeLeft === 0) {
+                state.timer.timeLeft = PRACTICE_STAGES[state.timer.currentStage].duration * 60;
+            }
+            
+            state.timer.isRunning = !state.timer.isRunning;
+            
+            if (state.timer.isRunning) {
+                state.timer.intervalId = setInterval(() => {
+                    if (state.timer.timeLeft > 0) {
+                        state.timer.timeLeft--;
+                        saveState();
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(state.timer.intervalId);
+                        state.timer.isRunning = false;
+                        alert('Время вышло!');
+                    }
+                }, 1000);
+            } else {
+                if (state.timer.intervalId) {
+                    clearInterval(state.timer.intervalId);
+                    state.timer.intervalId = null;
+                }
+            }
+            
+            render();
+        }
+
+        function resetTimer() {
+            state.timer.timeLeft = PRACTICE_STAGES[state.timer.currentStage].duration * 60;
+            state.timer.isRunning = false;
+            if (state.timer.intervalId) {
+                clearInterval(state.timer.intervalId);
+                state.timer.intervalId = null;
+            }
+            saveState();
+            render();
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById('timer-display');
+            if (display) {
+                display.textContent = formatTime(state.timer.timeLeft);
+            }
+        }
+
+        // Reflection handlers
+        function saveReflection(question, value) {
+            state.reflection[question] = value;
+            saveState();
+        }
+
+        // Assessment handlers
+        function updateAssessment(criterionId, value) {
+            const maxScore = GRADING_CRITERIA.find(c => c.id === criterionId).maxScore;
+            let score = parseInt(value) || 0;
+            score = Math.max(0, Math.min(maxScore, score));
+            state.assessment[criterionId] = score;
+            saveState();
+            render();
+        }
+
+        // Reset progress
+        function resetProgress() {
+            if (confirm('Вы уверены, что хотите начать заново? Весь прогресс будет сброшен.')) {
+                localStorage.removeItem('uiKitDashboard');
+                location.reload();
+            }
+        }
+
+        // Initialize
+        function init() {
+            loadState();
+            render();
+            
+            // Initialize timer if it was running
+            if (state.timer.isRunning && state.timer.timeLeft > 0) {
+                state.timer.intervalId = setInterval(() => {
+                    if (state.timer.timeLeft > 0) {
+                        state.timer.timeLeft--;
+                        saveState();
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(state.timer.intervalId);
+                        state.timer.isRunning = false;
+                        alert('Время вышло!');
+                    }
+                }, 1000);
+            }
+        }
+
+        // Start app
+        init();
+    </script>
+</body>
+</html>
